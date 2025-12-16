@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booth's Algorithm Multiplier | ByteMasteringHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="main-container">
+
+        <!-- Header -->
+        <header class="header">
+            <h1>Booth's Algorithm Multiplier</h1>
+            <p>An interactive visualization of signed binary multiplication.</p>
+        </header>
+
+        <!-- Input Section -->
+        <section class="card input-section">
+            <div class="input-grid">
+                <div class="input-group">
+                    <label for="multiplicand">Multiplicand (M)</label>
+                    <input type="number" id="multiplicand" placeholder="e.g., 7">
+                </div>
+                <div class="input-group">
+                    <label for="multiplier">Multiplier (Q)</label>
+                    <input type="number" id="multiplier" placeholder="e.g., -3">
+                </div>
+                <button id="calculate-btn">Calculate</button>
+            </div>
+            <div id="error-message" class="error-message"></div>
+        </section>
+        
+        <!-- Result Display Section -->
+        <section id="result-container" class="hidden">
+             <h2>Result</h2>
+             <div class="result-box">
+                <p>Final Product (Decimal)</p>
+                <p id="decimal-result"></p>
+                <p>Final Product (Binary)</p>
+                <p id="binary-result"></p>
+             </div>
+        </section>
+
+        <!-- Steps Visualization Table -->
+        <section id="steps-container" class="hidden">
+            <h2>Step-by-Step Visualization (8-bit)</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Step</th>
+                            <th>Action</th>
+                            <th>A (Accumulator)</th>
+                            <th>Q (Multiplier)</th>
+                            <th>Q₋₁</th>
+                        </tr>
+                    </thead>
+                    <tbody id="steps-table-body">
+                        <!-- Rows will be dynamically inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <!-- Algorithm Explanation -->
+        <section class="card explanation-section">
+            <h2>How Booth's Algorithm Works</h2>
+            <div class="explanation-content">
+                <p>Booth's algorithm is an efficient method for multiplying two signed binary numbers in two's complement form. It works by repeatedly examining the two rightmost bits of the multiplier register (Q and an extra bit Q₋₁).</p>
+                <p>The core logic for each step is:</p>
+                <ul>
+                    <li>If the bits are <span class="mono highlight-green">01</span>: Add the multiplicand (M) to the accumulator (A). This means a positive number started.</li>
+                    <li>If the bits are <span class="mono highlight-yellow">10</span>: Subtract the multiplicand (M) from the accumulator (A). This means a negative number started.</li>
+                    <li>If the bits are <span class="mono highlight-gray">00</span> or <span class="mono highlight-gray">11</span>: Do nothing. The middle of a string of 0s or 1s.</li>
+                </ul>
+                <p>After the potential addition or subtraction, an arithmetic right shift is performed on the combined A and Q registers. This process repeats for the number of bits in the operands.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
